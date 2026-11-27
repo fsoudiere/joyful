@@ -13,6 +13,10 @@
    with strengthened scrims and a dark text-shadow so white reads
    clearly over the busy duotone photos. Hero and footer keep their
    electric-blue text on yellow.
+   The logo PNG carries transparent padding (visible disc is ~72% of
+   the file), so the CSS sizes are oversized on purpose: 62px in the
+   top bar renders a ~44px visible disc, 118px in Young founders
+   renders a ~84px visible disc.
    1 hero bright yellow / electric-blue type · 2 vivid green ·
    3 hot pink · 4 bright blue · 5 purple · 6 footer bright yellow.
    No rounded divs, no card backgrounds, no borders on buttons.
@@ -55,7 +59,7 @@ img{display:block}
   background:transparent;color:var(--blue);
 }
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:900;font-size:24px;letter-spacing:-.02em}
-.mark{width:44px;height:44px}
+.mark{width:62px;height:62px} /* PNG disc is ~72% of the file: renders a ~44px visible disc */
 
 /* Buttons: NO borders, solid fill only */
 .btn{
@@ -98,11 +102,14 @@ img{display:block}
 .prog-green .num{color:#fff}
 .prog-green h2,.prog-green p{text-shadow:0 2px 14px rgba(0,60,20,.55),0 1px 4px rgba(0,60,20,.55)}
 
-/* 3 · Hot pink — photo background, pink scrim; WHITE text */
+/* 3 · Hot pink — photo background, pink scrim; WHITE text.
+   Scrim and shadow strengthened (0.88 edges / 0.70 mid, heavier dark
+   shadow) because the white body text crossed the brightest pink /
+   white photo area and was borderline. */
 .prog-pink{background-image:url("images/jasfesta.jpg");background-color:var(--pink);color:#fff}
-.prog-pink::before{background:linear-gradient(90deg,rgba(255,77,166,.80),rgba(255,77,166,.55) 45%,rgba(255,77,166,.55) 55%,rgba(255,77,166,.80))}
+.prog-pink::before{background:linear-gradient(90deg,rgba(255,77,166,.88),rgba(255,77,166,.70) 45%,rgba(255,77,166,.70) 55%,rgba(255,77,166,.88))}
 .prog-pink .num{color:#fff}
-.prog-pink h2,.prog-pink p{text-shadow:0 2px 14px rgba(90,0,50,.55),0 1px 4px rgba(90,0,50,.55)}
+.prog-pink h2,.prog-pink p{text-shadow:0 2px 16px rgba(90,0,50,.85),0 1px 6px rgba(90,0,50,.85),0 0 10px rgba(90,0,50,.6)}
 
 /* 4 · Bright blue — photo background, blue scrim; WHITE text */
 .prog-blue{background-image:url("images/jungle.jpg");background-color:var(--sky);color:#fff}
@@ -111,13 +118,14 @@ img{display:block}
 .prog-blue h2,.prog-blue p{text-shadow:0 2px 14px rgba(5,20,80,.55),0 1px 4px rgba(5,20,80,.55)}
 
 /* 5 · Purple — solid, no photo; WHITE text.
-   Logo 1 on its own, bigger now (84px), no pink circle or anything
+   Logo 1 on its own, bigger now (118px CSS renders a ~84px visible
+   disc — PNG disc is ~72% of the file), no pink circle or anything
    behind it. */
 .prog-purple{background:var(--purple);color:#fff}
 .prog-purple .num{color:#fff}
 .prog-purple h2,.prog-purple p{text-shadow:0 2px 14px rgba(40,5,90,.45)}
-.prog-purple .mark-circle{display:block;width:84px;height:84px;background:none;margin-bottom:14px}
-.prog-purple .mark-circle img{width:84px;height:84px}
+.prog-purple .mark-circle{display:block;width:118px;height:118px;background:none;margin-bottom:14px}
+.prog-purple .mark-circle img{width:118px;height:118px}
 
 /* Program text: alternate sides on desktop for rhythm */
 @media (min-width:640px){
