@@ -102,9 +102,13 @@ img{display:block}
 .prog-blue .num{color:#46648f}
 .prog-blue h2,.prog-blue p{text-shadow:0 2px 18px rgba(220,235,252,.65)}
 
-/* 5 · Lavender — solid, no photo; deep-purple text */
+/* 5 · Lavender — solid, no photo; deep-purple text.
+   Complementary accent: the yellow smiley in a hot-magenta circle,
+   so this section still plays the duotone game. */
 .prog-purple{background:var(--purple);color:var(--purple-deep)}
 .prog-purple .num{color:#6a3fb0}
+.prog-purple .mark-circle{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#e6007e;margin-bottom:14px}
+.prog-purple .mark-circle img{width:52px;height:52px}
 
 /* Program text: alternate sides on desktop for rhythm */
 @media (min-width:640px){
