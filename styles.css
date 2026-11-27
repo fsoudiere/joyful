@@ -1,6 +1,7 @@
 /* Joyful — 6 full-bleed duotone sections, one per card.
-   PASTEL palette (soft, muted, powdery — not neon): pastel yellow,
-   mint/sage green, pastel pink, sky blue, lavender purple.
+   PASTEL-PLUS palette (pastel feel, ~25% richer than the too-light
+   pastels — real colour presence, still soft, not neon): rich yellow,
+   deeper mint, stronger pink, richer sky blue, deeper lavender.
    Photos are full-bleed section backgrounds (cover, center) in
    high-contrast pastel duotones (deep shadows, bright highlights,
    subtle film grain), with a lighter coloured scrim so the photos
@@ -12,18 +13,18 @@
    No rounded divs, no card backgrounds, no borders on buttons.
    The top bar is transparent and floats over the hero image. */
 :root{
-  --yellow:#ffe9a8;
-  --yellow-mid:#ffe08a;
-  --blue:#3a4fc4;
-  --blue-deep:#33507e;
-  --pink:#f7b8d0;
-  --pink-deep:#9c3a63;
-  --green:#a8d5a2;
-  --green-deep:#2f5d3a;
-  --sky:#a9c8e8;
-  --purple:#cbb8f2;
-  --purple-deep:#5b2ea6;
-  --magenta-soft:#c65b8a;
+  --yellow:#ffd97a;
+  --yellow-mid:#ffcf5e;
+  --blue:#2e3fb0;
+  --blue-deep:#274a75;
+  --pink:#f49bc0;
+  --pink-deep:#8a2f52;
+  --green:#8ec98a;
+  --green-deep:#24522f;
+  --sky:#8ab5e6;
+  --purple:#b89ae8;
+  --purple-deep:#4a2390;
+  --magenta-soft:#b84a7d;
 }
 *{box-sizing:border-box;border-radius:0}
 html{scroll-behavior:smooth}
@@ -72,9 +73,9 @@ img{display:block}
    (~0.82) so the floating header stays legible, lighter below (~0.58)
    so the photo shows; soft deep-blue type with a pastel-yellow glow */
 .hero{background-image:url("images/hero.jpg");color:var(--blue);text-align:center;padding:118px 0 72px}
-.hero::before{background:linear-gradient(rgba(255,233,168,.82),rgba(255,233,168,.62) 35%,rgba(255,233,168,.58))}
-.hero h1{text-shadow:0 2px 26px rgba(255,233,168,.7)}
-.hero .mission{text-shadow:0 1px 18px rgba(255,233,168,.7)}
+.hero::before{background:linear-gradient(rgba(255,217,122,.82),rgba(255,217,122,.62) 35%,rgba(255,217,122,.58))}
+.hero h1{text-shadow:0 2px 26px rgba(255,217,122,.7)}
+.hero .mission{text-shadow:0 1px 18px rgba(255,217,122,.7)}
 .hero h1{
   margin:0 0 14px;
   font-size:clamp(40px,9vw,76px);line-height:.98;letter-spacing:-.03em;font-weight:900;
@@ -85,25 +86,25 @@ img{display:block}
 /* 2 · Mint — photo background, pastel-mint scrim: stronger at the text
    edges (~0.70), lighter in the middle (~0.45); deep-green text */
 .prog-green{background-image:url("images/juicing.jpg");background-color:var(--green);color:var(--green-deep)}
-.prog-green::before{background:linear-gradient(90deg,rgba(168,213,162,.70),rgba(168,213,162,.45) 45%,rgba(168,213,162,.45) 55%,rgba(168,213,162,.70))}
-.prog-green .num{color:#4a7a52}
-.prog-green h2,.prog-green p{text-shadow:0 2px 18px rgba(234,247,230,.65)}
+.prog-green::before{background:linear-gradient(90deg,rgba(142,201,138,.70),rgba(142,201,138,.45) 45%,rgba(142,201,138,.45) 55%,rgba(142,201,138,.70))}
+.prog-green .num{color:#3d6b45}
+.prog-green h2,.prog-green p{text-shadow:0 2px 18px rgba(226,245,218,.65)}
 
 /* 3 · Pastel pink — photo background, pastel-pink scrim; deep-rose text */
 .prog-pink{background-image:url("images/jasfesta.jpg");background-color:var(--pink);color:var(--pink-deep)}
-.prog-pink::before{background:linear-gradient(90deg,rgba(247,184,208,.70),rgba(247,184,208,.45) 45%,rgba(247,184,208,.45) 55%,rgba(247,184,208,.70))}
-.prog-pink .num{color:#b25a7d}
-.prog-pink h2,.prog-pink p{text-shadow:0 2px 18px rgba(255,237,244,.65)}
+.prog-pink::before{background:linear-gradient(90deg,rgba(244,155,192,.70),rgba(244,155,192,.45) 45%,rgba(244,155,192,.45) 55%,rgba(244,155,192,.70))}
+.prog-pink .num{color:#9e4668}
+.prog-pink h2,.prog-pink p{text-shadow:0 2px 18px rgba(255,227,239,.65)}
 
 /* 4 · Sky blue — photo background, sky-blue scrim; deep-blue text */
 .prog-blue{background-image:url("images/jungle.jpg");background-color:var(--sky);color:var(--blue-deep)}
-.prog-blue::before{background:linear-gradient(90deg,rgba(169,200,232,.70),rgba(169,200,232,.45) 45%,rgba(169,200,232,.45) 55%,rgba(169,200,232,.70))}
-.prog-blue .num{color:#5d7ea8}
-.prog-blue h2,.prog-blue p{text-shadow:0 2px 18px rgba(234,243,252,.65)}
+.prog-blue::before{background:linear-gradient(90deg,rgba(138,181,230,.70),rgba(138,181,230,.45) 45%,rgba(138,181,230,.45) 55%,rgba(138,181,230,.70))}
+.prog-blue .num{color:#46648f}
+.prog-blue h2,.prog-blue p{text-shadow:0 2px 18px rgba(220,235,252,.65)}
 
 /* 5 · Lavender — solid, no photo; deep-purple text */
 .prog-purple{background:var(--purple);color:var(--purple-deep)}
-.prog-purple .num{color:#7b4fc4}
+.prog-purple .num{color:#6a3fb0}
 
 /* Program text: alternate sides on desktop for rhythm */
 @media (min-width:640px){
