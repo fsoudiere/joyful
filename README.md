@@ -9,4 +9,4 @@ Static site, no build step, no backend. Plain HTML/CSS.
 - Contact: hi@thatjoyfulfamily.com
 - Donate: opens an email to hi@thatjoyfulfamily.com — donations are arranged by email for now; no donation platform is linked yet.
 
-Live at https://joyful.vercel.app — custom domain joyful.ngo to be connected by the owner.
+Live at https://joyful-alpha.vercel.app — custom domain joyful.ngo to be connected by the owner.

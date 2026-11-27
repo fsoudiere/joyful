@@ -49,6 +49,12 @@ h2{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0
 .btn-small{padding:9px 18px;font-size:14px}
 .btn:hover{transform:translateY(-1px)}
 .fine{font-size:13px;color:var(--soft);margin-top:16px}
+.hero-photo{margin:36px auto 0;max-width:1020px}
+.hero-photo img{width:100%;height:auto;display:block;border-radius:28px;object-fit:cover;aspect-ratio:4/3}
+@media (min-width:640px){.hero-photo img{aspect-ratio:16/9}}
+.card-photo{width:100%;height:200px;object-fit:cover;border-radius:14px;display:block;margin-bottom:14px}
+.about-photo{margin:28px auto 0}
+.about-photo img{width:100%;height:auto;display:block;border-radius:22px;object-fit:cover;aspect-ratio:4/3}
 .programs{padding:48px 20px 24px;max-width:1020px;margin:0 auto;text-align:center}
 .grid{
   display:grid;grid-template-columns:1fr;gap:16px;margin-top:28px;text-align:left;
