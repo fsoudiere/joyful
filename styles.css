@@ -1,30 +1,34 @@
 /* Joyful — 6 full-bleed duotone sections, one per card.
-   PASTEL-PLUS palette (pastel feel, ~25% richer than the too-light
-   pastels — real colour presence, still soft, not neon): rich yellow,
-   deeper mint, stronger pink, richer sky blue, deeper lavender.
+   FLASHY palette (reverted from the pastel round at the user's request):
+   bright yellow #ffd400 dominant, hot pink/magenta accents, bold
+   electric-blue text #2b2bd9, saturated duotones.
    Photos are full-bleed section backgrounds (cover, center) in
-   high-contrast pastel duotones (deep shadows, bright highlights,
-   subtle film grain), with a lighter coloured scrim so the photos
-   show clearly; scrims are stronger at the text edges (~0.70) and
-   lighter mid-section (~0.45), plus text-shadow, so text stays readable.
-   Text is a deeper tone of each section's own colour.
-   1 hero pastel yellow / soft deep-blue type · 2 mint · 3 pastel pink ·
-   4 sky blue · 5 lavender · 6 footer pastel yellow.
+   high-contrast flashy duotones — complementary two-colour ramps
+   (hero: magenta shadows -> amber -> yellow; juicing: vivid green
+   shades; Jasfesta: teal shadows -> hot pink; retreats: bright blue
+   shades) with a light film grain — with a coloured scrim so the
+   photos show clearly; scrims are stronger at the text edges (~0.70)
+   and lighter mid-section (~0.45), plus text-shadow, so text stays
+   readable. Text is a deeper tone of each section's own colour.
+   1 hero bright yellow / electric-blue type · 2 vivid green ·
+   3 hot pink · 4 bright blue · 5 purple · 6 footer bright yellow.
    No rounded divs, no card backgrounds, no borders on buttons.
-   The top bar is transparent and floats over the hero image. */
+   The top bar is transparent and floats over the hero image.
+   Logo is logo 1 only — classic flat yellow smiley, no pink shadow,
+   no white behind it, no disc or badge anywhere. */
 :root{
-  --yellow:#ffd97a;
-  --yellow-mid:#ffcf5e;
-  --blue:#2e3fb0;
-  --blue-deep:#274a75;
-  --pink:#f49bc0;
-  --pink-deep:#8a2f52;
-  --green:#8ec98a;
-  --green-deep:#24522f;
-  --sky:#8ab5e6;
-  --purple:#b89ae8;
-  --purple-deep:#4a2390;
-  --magenta-soft:#b84a7d;
+  --yellow:#ffd400;
+  --yellow-mid:#ffcf00;
+  --blue:#2b2bd9;
+  --blue-deep:#0a1a6e;
+  --pink:#ff4da6;
+  --pink-deep:#8a0050;
+  --green:#00b140;
+  --green-deep:#034d1f;
+  --sky:#2f6bff;
+  --purple:#7b2ff7;
+  --purple-deep:#3d0a8a;
+  --magenta:#e6007e;
 }
 *{box-sizing:border-box;border-radius:0}
 html{scroll-behavior:smooth}
@@ -40,7 +44,7 @@ img{display:block}
 .wrap{max-width:900px;margin:0 auto;padding:0 16px}
 
 /* Top bar: transparent, floating over the hero image.
-   Small smiley only — no white badge, no white behind the logo. */
+   Small smiley only — logo 1, no pink behind it, no white behind it. */
 .topbar{
   position:absolute;top:0;left:0;right:0;z-index:10;
   display:flex;align-items:center;justify-content:space-between;
@@ -57,7 +61,7 @@ img{display:block}
   border:none;
 }
 .btn-blue{background:var(--blue);color:#fff}
-.btn-magenta{background:var(--magenta-soft);color:#fff;padding:9px 20px;font-size:14px}
+.btn-magenta{background:var(--magenta);color:#fff;padding:9px 20px;font-size:14px}
 
 /* Sections — photo backgrounds with a legibility scrim.
    .card::before is the coloured overlay; .wrap sits above it. */
@@ -69,13 +73,13 @@ img{display:block}
 .num{display:block;font-size:13px;font-weight:900;letter-spacing:.14em;margin-bottom:6px}
 .prog-text a{text-decoration:underline}
 
-/* 1 · Hero — photo background, pastel-yellow scrim, stronger at the top
+/* 1 · Hero — photo background, bright-yellow scrim, stronger at the top
    (~0.82) so the floating header stays legible, lighter below (~0.58)
-   so the photo shows; soft deep-blue type with a pastel-yellow glow */
+   so the photo shows; electric-blue type with a bright-yellow glow */
 .hero{background-image:url("images/hero.jpg");color:var(--blue);text-align:center;padding:118px 0 72px}
-.hero::before{background:linear-gradient(rgba(255,217,122,.82),rgba(255,217,122,.62) 35%,rgba(255,217,122,.58))}
-.hero h1{text-shadow:0 2px 26px rgba(255,217,122,.7)}
-.hero .mission{text-shadow:0 1px 18px rgba(255,217,122,.7)}
+.hero::before{background:linear-gradient(rgba(255,212,0,.82),rgba(255,212,0,.62) 35%,rgba(255,212,0,.58))}
+.hero h1{text-shadow:0 2px 26px rgba(255,212,0,.7)}
+.hero .mission{text-shadow:0 1px 18px rgba(255,212,0,.7)}
 .hero h1{
   margin:0 0 14px;
   font-size:clamp(40px,9vw,76px);line-height:.98;letter-spacing:-.03em;font-weight:900;
@@ -83,31 +87,30 @@ img{display:block}
 }
 .hero .mission{max-width:560px;margin:0 auto 22px;font-size:18px;font-weight:700}
 
-/* 2 · Mint — photo background, pastel-mint scrim: stronger at the text
+/* 2 · Vivid green — photo background, green scrim: stronger at the text
    edges (~0.70), lighter in the middle (~0.45); deep-green text */
 .prog-green{background-image:url("images/juicing.jpg");background-color:var(--green);color:var(--green-deep)}
-.prog-green::before{background:linear-gradient(90deg,rgba(142,201,138,.70),rgba(142,201,138,.45) 45%,rgba(142,201,138,.45) 55%,rgba(142,201,138,.70))}
-.prog-green .num{color:#3d6b45}
-.prog-green h2,.prog-green p{text-shadow:0 2px 18px rgba(226,245,218,.65)}
+.prog-green::before{background:linear-gradient(90deg,rgba(0,177,64,.70),rgba(0,177,64,.45) 45%,rgba(0,177,64,.45) 55%,rgba(0,177,64,.70))}
+.prog-green .num{color:#026b26}
+.prog-green h2,.prog-green p{text-shadow:0 2px 18px rgba(212,255,77,.65)}
 
-/* 3 · Pastel pink — photo background, pastel-pink scrim; deep-rose text */
+/* 3 · Hot pink — photo background, pink scrim; deep-rose text */
 .prog-pink{background-image:url("images/jasfesta.jpg");background-color:var(--pink);color:var(--pink-deep)}
-.prog-pink::before{background:linear-gradient(90deg,rgba(244,155,192,.70),rgba(244,155,192,.45) 45%,rgba(244,155,192,.45) 55%,rgba(244,155,192,.70))}
-.prog-pink .num{color:#9e4668}
-.prog-pink h2,.prog-pink p{text-shadow:0 2px 18px rgba(255,227,239,.65)}
+.prog-pink::before{background:linear-gradient(90deg,rgba(255,77,166,.70),rgba(255,77,166,.45) 45%,rgba(255,77,166,.45) 55%,rgba(255,77,166,.70))}
+.prog-pink .num{color:#a3005c}
+.prog-pink h2,.prog-pink p{text-shadow:0 2px 18px rgba(255,208,232,.65)}
 
-/* 4 · Sky blue — photo background, sky-blue scrim; deep-blue text */
+/* 4 · Bright blue — photo background, blue scrim; navy text */
 .prog-blue{background-image:url("images/jungle.jpg");background-color:var(--sky);color:var(--blue-deep)}
-.prog-blue::before{background:linear-gradient(90deg,rgba(138,181,230,.70),rgba(138,181,230,.45) 45%,rgba(138,181,230,.45) 55%,rgba(138,181,230,.70))}
-.prog-blue .num{color:#46648f}
-.prog-blue h2,.prog-blue p{text-shadow:0 2px 18px rgba(220,235,252,.65)}
+.prog-blue::before{background:linear-gradient(90deg,rgba(47,107,255,.70),rgba(47,107,255,.45) 45%,rgba(47,107,255,.45) 55%,rgba(47,107,255,.70))}
+.prog-blue .num{color:#123a9e}
+.prog-blue h2,.prog-blue p{text-shadow:0 2px 18px rgba(196,219,255,.65)}
 
-/* 5 · Lavender — solid, no photo; deep-purple text.
-   Complementary accent: the yellow smiley in a hot-magenta circle,
-   so this section still plays the duotone game. */
+/* 5 · Purple — solid, no photo; deep-purple text.
+   Logo 1 on its own, no pink circle or anything behind it. */
 .prog-purple{background:var(--purple);color:var(--purple-deep)}
-.prog-purple .num{color:#6a3fb0}
-.prog-purple .mark-circle{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#e6007e;margin-bottom:14px}
+.prog-purple .num{color:#5b1fd6}
+.prog-purple .mark-circle{display:block;width:52px;height:52px;background:none;margin-bottom:14px}
 .prog-purple .mark-circle img{width:52px;height:52px}
 
 /* Program text: alternate sides on desktop for rhythm */
@@ -115,7 +118,7 @@ img{display:block}
   .prog:nth-child(even) .prog-text{text-align:right}
 }
 
-/* 6 · Footer — pastel yellow, deep-blue text */
+/* 6 · Footer — bright yellow, electric-blue text */
 .footer-card{background:var(--yellow);color:var(--blue);text-align:center}
 .footer-card .started{font-size:17px;font-weight:700;margin:0 0 20px}
 .footer-card .btn-blue{margin-bottom:18px}
