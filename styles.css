@@ -48,18 +48,27 @@ img{display:block}
 }
 .hero-content .btn-donate{margin-left:max(16px,calc((100vw - 900px)/2))}
 
-/* Programs: plain flat list, no cards */
-.programs{max-width:900px;margin:0 auto;padding:24px 16px 8px}
-.list{list-style:none;margin:0;padding:0}
-.list li{
-  display:flex;gap:16px;align-items:flex-start;
-  padding:14px 0;border-top:1px solid #e8e2d4;
+/* Programs: editorial alternating rows, hairline dividers, no cards */
+.programs{max-width:900px;margin:0 auto;padding:8px 16px}
+.row{
+  display:grid;grid-template-columns:1fr;gap:14px;
+  padding:20px 0;border-top:1px solid #e8e2d4;
 }
-.list li:first-child{border-top:0}
-.list img{width:96px;height:96px;object-fit:cover;flex:none}
-.list h2{margin:0 0 2px;font-size:18px;letter-spacing:-.01em}
-.list p{margin:0;color:#3d3627;font-size:15px}
-.list a{text-decoration:underline}
+.row:first-child{border-top:0}
+.prog-photo{width:100%;aspect-ratio:4/3;object-fit:cover}
+.prog-text{align-self:center}
+.num{display:block;font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--pink);margin-bottom:6px}
+.prog-text h2{margin:0 0 4px;font-size:22px;letter-spacing:-.01em}
+.prog-text p{margin:0;color:#3d3627;font-size:15px}
+.prog-text a{text-decoration:underline}
+.row-text .prog-text{max-width:560px}
+
+@media (min-width:640px){
+  .row{grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:24px 0}
+  .row:nth-child(even) .prog-photo{order:2}
+  .row-text{grid-template-columns:1fr 1fr}
+  .row-text .prog-text{grid-column:2}
+}
 
 /* About: one line */
 .about{max-width:900px;margin:0 auto;padding:12px 16px 24px}
@@ -71,5 +80,4 @@ footer p{margin:4px 0}
 
 @media (min-width:640px){
   .hero-content{padding:64px 24px 24px}
-  .list img{width:120px;height:120px}
 }
