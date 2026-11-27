@@ -1,6 +1,7 @@
 /* Joyful — 6 full-bleed duotone sections, one per card.
+   Photos are full-bleed section backgrounds (cover, center) with a
+   coloured scrim over them so the text always reads clearly.
    1 hero yellow / blue type · 2 green · 3 pink · 4 blue · 5 purple · 6 footer yellow.
-   Photos are hints only: small, shape-cropped (arch / circle).
    No rounded divs, no card backgrounds, no borders on buttons. */
 :root{
   --yellow:#ffd400;
@@ -44,25 +45,19 @@ img{display:block}
 .btn-blue{background:var(--blue);color:#fff}
 .btn-magenta{background:var(--pink);color:#fff;padding:9px 20px;font-size:14px}
 
-/* Sections */
-.card{padding:34px 0}
+/* Sections — photo backgrounds with a legibility scrim.
+   .card::before is the coloured overlay; .wrap sits above it. */
+.card{position:relative;padding:64px 0;overflow:hidden;background-size:cover;background-position:center;background-repeat:no-repeat}
+.card::before{content:"";position:absolute;inset:0;z-index:0}
+.card .wrap{position:relative;z-index:1}
 .card h2{margin:0 0 4px;font-size:26px;letter-spacing:-.01em;font-weight:900}
 .card p{margin:0;font-size:16px}
 .num{display:block;font-size:13px;font-weight:900;letter-spacing:.14em;margin-bottom:6px}
 .prog-text a{text-decoration:underline}
 
-/* Photo hints: small, shape-cropped */
-.hint{object-fit:cover}
-.hint-arch{width:min(280px,68vw);aspect-ratio:3/4;margin:26px auto 0;border-radius:999px 999px 0 0}
-.hint-circle{width:96px;height:96px;clip-path:circle(50% at 50% 50%)}
-.hint-smiley{
-  width:96px;height:96px;display:flex;align-items:center;justify-content:center;
-  background:var(--pink);color:#fff;font-size:48px;line-height:1;
-  clip-path:circle(50% at 50% 50%);
-}
-
-/* 1 · Hero — yellow, bold blue type */
-.hero{background:var(--yellow);color:var(--blue);text-align:center;padding-top:26px}
+/* 1 · Hero — photo background, strong yellow scrim so yellow still dominates, bold blue type */
+.hero{background-image:url("images/hero.jpg");color:var(--blue);text-align:center;padding:72px 0}
+.hero::before{background:linear-gradient(rgba(255,212,0,.93),rgba(255,212,0,.88))}
 .hero h1{
   margin:0 0 14px;
   font-size:clamp(40px,9vw,76px);line-height:.98;letter-spacing:-.03em;font-weight:900;
@@ -70,33 +65,34 @@ img{display:block}
 }
 .hero .mission{max-width:560px;margin:0 auto 22px;font-size:18px;font-weight:700}
 
-/* 2 · Green */
-.prog-green{background:var(--green);color:#fff}
-.prog-green .num{color:var(--green-dark)}
+/* 2 · Green — photo background, green scrim, white text */
+.prog-green{background-image:url("images/juicing.jpg");background-color:var(--green);color:#fff}
+.prog-green::before{background:rgba(0,120,45,.82)}
+.prog-green .num{color:#c8ff5e}
+.prog-green h2,.prog-green p{text-shadow:0 1px 14px rgba(0,40,15,.45)}
 
-/* 3 · Pink */
-.prog-pink{background:var(--pink-bg);color:#fff}
-.prog-pink .num{color:#6e0040}
+/* 3 · Pink — photo background, pink scrim, white text */
+.prog-pink{background-image:url("images/jasfesta.jpg");background-color:var(--pink-bg);color:#fff}
+.prog-pink::before{background:rgba(230,0,126,.80)}
+.prog-pink .num{color:#ffd6ec}
+.prog-pink h2,.prog-pink p{text-shadow:0 1px 14px rgba(80,0,45,.45)}
 
-/* 4 · Blue */
-.prog-blue{background:var(--blue-bg);color:#fff}
+/* 4 · Blue — photo background, blue scrim, white text */
+.prog-blue{background-image:url("images/jungle.jpg");background-color:var(--blue-bg);color:#fff}
+.prog-blue::before{background:rgba(30,60,200,.80)}
 .prog-blue .num{color:#bcd6ff}
+.prog-blue h2,.prog-blue p{text-shadow:0 1px 14px rgba(5,15,70,.45)}
 
-/* 5 · Purple */
+/* 5 · Purple — solid, no photo */
 .prog-purple{background:var(--purple);color:#fff}
 .prog-purple .num{color:#e6ccff}
 
-/* Program rows: photo hint + text, alternating sides on desktop */
-.row{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center}
+/* Program text: alternate sides on desktop for rhythm */
 @media (min-width:640px){
-  .row{grid-template-columns:130px 1fr;gap:28px}
-  .hint-circle,.hint-smiley{width:130px;height:130px}
-  .hint-smiley{font-size:64px}
-  .prog:nth-child(even) .hint-circle,.prog:nth-child(even) .hint-smiley{order:2}
   .prog:nth-child(even) .prog-text{text-align:right}
 }
 
-/* 6 · Footer — yellow, contact */
+/* 6 · Footer — yellow, donate */
 .footer-card{background:var(--yellow);color:var(--blue);text-align:center}
 .footer-card .started{font-size:17px;font-weight:700;margin:0 0 20px}
 .footer-card .btn-blue{margin-bottom:18px}
